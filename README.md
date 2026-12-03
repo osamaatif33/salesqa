@@ -28,13 +28,15 @@
 cd server && npm install && SEED_ON_START=true INTAKE_TOKEN=change-me npm start
 # اللوحة على http://localhost:4000 (بعد بناء الواجهة: cd client && npm install && npm run build)
 
-# 2) n8n
+# 2) n8n (تم التحقق على n8n 2.50)
 npm install n8n
+N8N_BLOCK_ENV_ACCESS_IN_NODE=false \
 SALESQA_API=http://localhost:4000 \
 SALESQA_INTAKE_TOKEN=change-me \
 N8N_WEBHOOK_BASE=http://localhost:5678 \
 npx n8n start
-# ثم استيراد ملفات workflows/ الأربعة من واجهة n8n وتفعيلها
+# ثم استيراد ملفات workflows/ الأربعة من واجهة n8n وتفعيلها (Active)
+# ملاحظة: N8N_BLOCK_ENV_ACCESS_IN_NODE=false مطلوبة لأن الخطوط تقرأ المتغيرات أعلاه عبر $env
 ```
 
 بعد التفعيل، إرسال أي محادثة إلى `POST http://localhost:5678/webhook/salesqa-intake` بصيغة:
