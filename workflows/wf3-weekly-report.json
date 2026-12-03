@@ -44,8 +44,8 @@
         },
         "options": {},
         "sendBody": true,
-        "contentType": "json",
-        "body": "={{ JSON.stringify({ periodDays: 7, source: \"n8n-schedule\" }) }}"
+        "specifyBody": "json",
+        "jsonBody": "={{ { periodDays: 7, source: \"n8n-schedule\" } }}"
       },
       "id": "wf3-gen",
       "name": "توليد تقرير الأسبوع",

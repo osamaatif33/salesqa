@@ -11,11 +11,12 @@
       "id": "wf2-hook",
       "name": "طلب تقييم (Webhook)",
       "type": "n8n-nodes-base.webhook",
-      "typeVersion": 2,
+      "typeVersion": 2.2,
       "position": [
         240,
         300
-      ]
+      ],
+      "webhookId": "9e7fa983-c9d6-403d-956c-5b0d48d1e210"
     },
     {
       "parameters": {
@@ -36,8 +37,8 @@
         },
         "options": {},
         "sendBody": true,
-        "contentType": "json",
-        "body": "={{ JSON.stringify({}) }}"
+        "specifyBody": "json",
+        "jsonBody": "={{ {} }}"
       },
       "id": "wf2-eval",
       "name": "تقييم المحادثة (محرك القواعد / AI)",
@@ -99,8 +100,8 @@
         },
         "options": {},
         "sendBody": true,
-        "contentType": "json",
-        "body": "={{ JSON.stringify($json.evaluation) }}"
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.evaluation }}"
       },
       "id": "wf2-call-wf4",
       "name": "إرسال تنبيه (سير العمل 4)",

@@ -11,11 +11,12 @@
       "id": "wf1-hook",
       "name": "استقبال محادثة (Webhook)",
       "type": "n8n-nodes-base.webhook",
-      "typeVersion": 2,
+      "typeVersion": 2.2,
       "position": [
         240,
         300
-      ]
+      ],
+      "webhookId": "ca6f0f0b-c7be-4f7a-a9fb-e03a20858b52"
     },
     {
       "parameters": {
@@ -36,8 +37,8 @@
         },
         "options": {},
         "sendBody": true,
-        "contentType": "json",
-        "body": "={{ JSON.stringify($json.body) }}"
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.body }}"
       },
       "id": "wf1-save",
       "name": "حفظ المحادثة في قاعدة البيانات",
@@ -67,8 +68,8 @@
         },
         "options": {},
         "sendBody": true,
-        "contentType": "json",
-        "body": "={{ JSON.stringify({ conversationId: $json.id }) }}"
+        "specifyBody": "json",
+        "jsonBody": "={{ { conversationId: $json.id } }}"
       },
       "id": "wf1-call-wf2",
       "name": "إرسال للتقييم (سير العمل 2)",

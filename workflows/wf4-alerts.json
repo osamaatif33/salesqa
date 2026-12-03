@@ -11,11 +11,12 @@
       "id": "wf4-hook",
       "name": "استقبال تنبيه (Webhook)",
       "type": "n8n-nodes-base.webhook",
-      "typeVersion": 2,
+      "typeVersion": 2.2,
       "position": [
         240,
         300
-      ]
+      ],
+      "webhookId": "1d81a0ad-47d9-4469-b75e-82d9516c714a"
     },
     {
       "parameters": {
