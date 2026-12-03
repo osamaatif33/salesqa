@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: salesqa
+    runtime: node
+    plan: free
+    buildCommand: cd client && npm install && npm run build && cd ../server && npm install
+    startCommand: cd server && node src/index.js
+    envVars:
+      - key: SEED_ON_START
+        value: "true"
+      - key: INTAKE_TOKEN
+        generateValue: true

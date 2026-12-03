@@ -1,0 +1,16 @@
+{
+  "name": "salesqa-server",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "express": "^5.0.0",
+    "express-rate-limit": "^8.0.0",
+    "helmet": "^8.0.0",
+    "mongoose": "^9.0.0",
+    "morgan": "^1.10.0",
+    "mongodb-memory-server": "^10.0.0"
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "name": "1) استقبال محادثات العملاء",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "salesqa-intake",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "wf1-hook",
+      "name": "استقبال محادثة (Webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SALESQA_API }}/api/intake/conversations",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.SALESQA_INTAKE_TOKEN }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {},
+        "sendBody": true,
+        "contentType": "json",
+        "body": "={{ JSON.stringify($json.body) }}"
+      },
+      "id": "wf1-save",
+      "name": "حفظ المحادثة في قاعدة البيانات",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.N8N_WEBHOOK_BASE }}/webhook/salesqa-evaluate",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.SALESQA_INTAKE_TOKEN }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {},
+        "sendBody": true,
+        "contentType": "json",
+        "body": "={{ JSON.stringify({ conversationId: $json.id }) }}"
+      },
+      "id": "wf1-call-wf2",
+      "name": "إرسال للتقييم (سير العمل 2)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "استقبال محادثة (Webhook)": {
+      "main": [
+        [
+          {
+            "node": "حفظ المحادثة في قاعدة البيانات",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "حفظ المحادثة في قاعدة البيانات": {
+      "main": [
+        [
+          {
+            "node": "إرسال للتقييم (سير العمل 2)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": []
+}

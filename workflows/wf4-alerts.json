@@ -1,0 +1,97 @@
+{
+  "name": "4) تنبيهات الأداء المنخفض",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "salesqa-alert",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "wf4-hook",
+      "name": "استقبال تنبيه (Webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "title",
+              "value": "=تنبيه أداء منخفض: {{ $json.body.employeeName }}",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "message",
+              "value": "=محادثة العميل حصلت على {{ $json.body.totalScore }}/100 ({{ $json.body.grade }}). أبرز الملاحظات: {{ ($json.body.issues || []).join(' | ') }}",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "dashboardUrl",
+              "value": "={{ $env.SALESQA_API }}/?conv={{ $json.body.conversation }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "wf4-format",
+      "name": "تجهيز رسالة التنبيه",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "wf4-send",
+      "name": "إرسال للمدير (بريد/Slack - اربط حسابك هنا)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        740,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "استقبال تنبيه (Webhook)": {
+      "main": [
+        [
+          {
+            "node": "تجهيز رسالة التنبيه",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تجهيز رسالة التنبيه": {
+      "main": [
+        [
+          {
+            "node": "إرسال للمدير (بريد/Slack - اربط حسابك هنا)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": []
+}
